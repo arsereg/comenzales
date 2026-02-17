@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: mesero-postgres
+    environment:
+      POSTGRES_DB: meserodb
+      POSTGRES_USER: mesero
+      POSTGRES_PASSWORD: mesero123
+    ports:
+      - "5432:5432"
+    volumes:
+      - mesero-data:/var/lib/postgresql/data
+
+volumes:
+  mesero-data:
